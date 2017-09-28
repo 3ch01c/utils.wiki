@@ -6,10 +6,11 @@
 sudo apt-get update
 sudo apt-get install libpam-google-authenticator
 ```
-1. Initialize the authenticator.
+1. Initialize the authenticator. See `google-authenticator -h` for what all the flags do.
 ```
 google-authenticator -t -d -f -r 3 -R 30 -W
 ```
+1. Copy down your secret key and scratch codes someplace safe.
 1. Edit `/etc/pam.d/sshd`.
 ```
 @include common-password
