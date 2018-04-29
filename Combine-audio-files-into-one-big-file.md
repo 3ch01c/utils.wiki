@@ -14,3 +14,7 @@ Combine the files. Replace `output.mp3` with the name of your output file.
 ```
 sudo ffmpeg -f concat -safe 0 -i list.txt -c copy "$(basename "$(pwd)").mp3"
 ```
+Clean up.
+```
+rm -rf list.txt
+```
