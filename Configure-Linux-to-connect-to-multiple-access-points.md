@@ -20,7 +20,7 @@ network={
         psk=e6c19f192804d127164e86d3a50efac624f231efd34fb259fcef4cecf9842a85
 }
 ```
-For added security, you could delete the plaintext PSK from that file. Now, reboot your machine to test it automatically connects to one of your defined access points.
+For added security, you could delete the plaintext PSK from that file. (Just make sure to write it down somewhere.) Now, reboot your machine to test it automatically connects to one of your defined access points.
 ## Troubleshooting
 Check `ifconfig` and `iwconfig` to make sure you're connected the access point and have an IP address.
 
