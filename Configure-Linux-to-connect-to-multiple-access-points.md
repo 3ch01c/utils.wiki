@@ -21,6 +21,9 @@ network={
 }
 ```
 For added security, you could delete the plaintext PSK from that file. (Just make sure to write it down somewhere.) Now, reboot your machine to test it automatically connects to one of your defined access points.
+```
+sudo reboot now
+```
 ## Troubleshooting
 Check `ifconfig` and `iwconfig` to make sure you're connected the access point and have an IP address.
 
