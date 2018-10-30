@@ -27,3 +27,18 @@ It'll ask you for your Samba user password. Enter that and you're done!
 ```
 ls /mnt/myserver/myshare
 ```
+If you want to mount it at boot time, add a line to `/etc/fstab`:
+```
+//myserver/myshare /mnt/myserver/myshare cifs rw,soft,uid=1000,gid=1000,file_mode=0770,dir_mode=0770,credentials=/etc/samba/credentials.conf 0 0
+```
+Don't forget to add your SMB credentials to `/etc/samba/credentials.conf` and lock those permissions down:
+```
+username=me
+password=P@ssw0rd!
+```
+```
+chmod 600 /etc/samba/credentials.conf
+```
+## Troubleshooting
+1. You might need to add `vers=2.0` to your options if the SMB server doesn't support v3.
+2. If you're using a Pi, you might need to use `raspi-config` to set up `Wait for Network at Boot` option.
