@@ -6,13 +6,15 @@ Create a list of files. Replace `mypath` with the directory containing your file
 ```
 find mypath ! -path . -printf "file '%p'\n" | sort > list.txt
 ```
-If your output directory is root-writable only, use `tee` to write the file instead.
+Combine the files. Replace `$output` with the name of your output file.
 ```
-find mypath ! -path . -printf "file '%p'\n" | sort | sudo tee list.txt
+output="$(basename "$(pwd)").mp3"
+ffmpeg -f concat -safe 0 -i list.txt -c copy $output
 ```
-Combine the files. Replace `output.mp3` with the name of your output file.
+If you prefer M4B format such as for iOS audiobooks, you can combine and convert instead.
 ```
-sudo ffmpeg -f concat -safe 0 -i list.txt -c copy "$(basename "$(pwd)").mp3"
+output="$(basename "$(pwd)").m4b"
+ffmpeg -f concat -safe 0 -i list.txt -c:a aac -b:a 64k -f mp4 $output
 ```
 Clean up.
 ```
