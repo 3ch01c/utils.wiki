@@ -1,4 +1,4 @@
-I like to do this with audiobooks. First, install `ffmpeg`.
+I like to do this with audiobooks. First, install `ffmpeg`. (If you're using Ubuntu, try [this install method](https://linuxize.com/post/how-to-install-ffmpeg-on-ubuntu-18-04/).)
 ```
 sudo apt update && sudo apt install ffmpeg -y
 ```
