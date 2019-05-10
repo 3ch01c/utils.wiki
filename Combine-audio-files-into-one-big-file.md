@@ -20,6 +20,11 @@ Clean up.
 ```
 rm -rf list.txt
 ```
+# Additional Notes
+If you want to remove comments, add `-map_metadata -1 -metadata comment=` to the command.
+```
+ffmpeg -f concat -safe 0 -i list.txt -map_metadata -1 -metadata comment= -c:a libfdk_aac -b:a 64k -f mp4 "$output"
+```
 
 # Troubleshooting
 
