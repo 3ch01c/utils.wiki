@@ -1,7 +1,8 @@
 ## Mount SMB share on Ubuntu
 Install `cifs-utils`.
 ```
-sudo apt-get install cifs-utils
+sudo apt-get update
+sudo apt-get install cifs-utils -y
 ```
 Create a user group so you don't have to mount as root all the time. Change `user` to your username.
 ```
