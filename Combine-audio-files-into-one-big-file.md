@@ -6,7 +6,7 @@ Create a file containing a list of audio files you want to combine.
 ```
 find . ! -path . -name "*.mp3" -printf "file '%p'\n" | sort > list.txt
 ```
-Combine the files. Replace `$output` with the name of your output file.
+Combine the files.
 ```
 output="$(basename "$(pwd)").mp3"
 ffmpeg -f concat -safe 0 -i list.txt -c copy "$output"
