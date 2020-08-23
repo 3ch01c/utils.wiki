@@ -2,9 +2,9 @@ I like to do this with audiobooks. First, install `ffmpeg`. (If you're using Ubu
 ```
 sudo apt update && sudo apt install ffmpeg -y
 ```
-Create a list of files. Replace `mypath` with the directory containing your files.
+Create a file containing a list of audio files you want to combine.
 ```
-find mypath ! -path . ! -name list.txt -printf "file '%p'\n" | sort > list.txt
+find . ! -path . -name "*.mp3" -printf "file '%p'\n" | sort > list.txt
 ```
 Combine the files. Replace `$output` with the name of your output file.
 ```
